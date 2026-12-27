@@ -26,12 +26,14 @@ def profile(tmp_path, monkeypatch):
     )
 
 
-def test_history_and_followup(tmp_path):
+def test_history_and_followup(tmp_path, monkeypatch):
     store = TaskStore(tmp_path)
     row, _ = store.create("Check soil")
     store.complete(row["id"], "Confirmed")
     s = summary.generate_session_summary()
     assert "Check soil" in s and "48 days" not in s and "2.0 days" in s
+    # Multiple schedules can share one Windows clock tick.
+    monkeypatch.setattr(follow.time, "time_ns", lambda: 123)
     watcher = follow.FollowThrough()
     watcher.schedule("complete_task", row["id"], 0)
     watcher.schedule("create_task", "missing", 0)

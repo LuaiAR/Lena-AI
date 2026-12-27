@@ -11,6 +11,7 @@ import asyncio
 import json
 import threading
 import time
+import uuid
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
@@ -110,7 +111,7 @@ class FollowThrough:
         Returns:
             Task ID for tracking
         """
-        task_id = f"vf_{time.time_ns()}"
+        task_id = f"vf_{uuid.uuid4().hex}"
         task = FollowUpTask(
             id=task_id,
             action_type=action_type,
