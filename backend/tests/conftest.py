@@ -16,6 +16,9 @@ import pytest_asyncio
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 # Collection imports settings before pytest can inject fixtures.
+# Windows runner temp aliases (e.g. 8.3 usernames) resolve to longer paths.
+# Canonicalize only the test root. Production link and junction guards stay intact.
+tempfile.tempdir = str(Path(tempfile.gettempdir()).resolve(strict=True))
 _root = tempfile.TemporaryDirectory()
 os.environ.update(
     LENA_DATA_DIR=_root.name,
