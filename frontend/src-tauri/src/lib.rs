@@ -4,8 +4,11 @@ fn token_path() -> PathBuf {
     let root = std::env::var_os("LENA_DATA_DIR")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-                .join("../..")
+            // A prebuilt shell may have moved since compilation.
+            std::env::current_exe()
+                .ok()
+                .and_then(|exe| exe.ancestors().nth(5).map(PathBuf::from))
+                .unwrap_or_else(|| PathBuf::from("."))
                 .join("data")
         });
     root.join("bridge_token")

@@ -4,7 +4,17 @@ Lena is a Windows-first personal assistant with a local language model, a Tauri 
 
 **Developer preview** · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [Licensing](NOTICE.md)
 
+## Developer downloads
+
+[Developer releases](https://github.com/LuaiAR/Lena-AI/releases) include source and release-specific setup notes.
+To build a card without installing the desktop, run `node packages/cards/cli.js docs/cards/system.lena-card.json` with Node 20 or newer. See [Lena Cards](packages/cards/README.md) for library usage.
+
 ## Start contributing without a model
+
+~~~powershell
+git clone https://github.com/LuaiAR/Lena-AI.git
+Set-Location Lena-AI
+~~~
 
 Use a fresh checkout on Windows 10 or 11 with Git, PowerShell 7, 64-bit Python 3.11 and Node.js 22. Work from the repository root. The full Python dependency set includes large GPU runtime packages. The tests below use an isolated data folder and simulated model responses.
 

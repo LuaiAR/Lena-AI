@@ -244,7 +244,7 @@ def run(args):
             ui = ROOT/"frontend/src-tauri/target/release/friday.exe"
             if not ui.is_file():
                 raise FileNotFoundError("Build the Tauri release first")
-            ui_process = subprocess.Popen([str(ui)], cwd=ROOT)
+            ui_process = subprocess.Popen([str(ui)], cwd=ROOT, env=dict(os.environ, LENA_DATA_DIR=str(settings.DATA_DIR.resolve())))
         while True:
             if stop.exists():
                 return 0
