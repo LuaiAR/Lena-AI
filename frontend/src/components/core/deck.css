@@ -1,0 +1,29 @@
+.nc .deckLink{display:flex;justify-content:space-between;background:#241c42;border:1px solid #8169ad77;border-radius:10px;padding:10px 14px;color:#f5efff;font-weight:650}
+.nc .deckLink span{color:#cbb3ff;font-weight:400}
+.nc .deck{position:relative;overflow:auto;padding:12px clamp(14px,3vw,52px) 40px;min-height:0;line-height:1.5}
+.nc .deck header,.nc .deck .actions,.nc .deck form,.nc .deck .reading{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.nc .deck header,.nc .deck .reading{justify-content:space-between}
+.nc .deck small{letter-spacing:.14em;font-size:11px;text-transform:uppercase;color:var(--tone,#c9b2ff)}
+.nc .deck :is(h2,h3){margin:2px 0 10px;font-weight:600;letter-spacing:-.025em;font-size:23px}
+.nc .deck h2{font-size:28px}.nc .deck p{color:#c6c6de;margin:8px 0 16px}
+.nc .deck button,.nc .deck input:not([type=checkbox]){padding:8px 14px;border:1px solid #ac9ede55;border-radius:9px;background:#211c39;color:#edebff;font:inherit}
+.nc .deck button:hover{border-color:#cfb7ff}.nc .deck button.primary{background:#c7afff;color:#130d28;font-weight:650}
+.nc .deck input:not([type=checkbox]){flex:1;background:#100f22;padding:12px}
+.nc .deckGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(355px,100%),1fr));gap:16px}
+.nc .deck .plugin{--tone:#c4a6ff;background:linear-gradient(125deg,#191932,#0a0e20);border:1px solid #888bc448;border-top:2px solid var(--tone);border-radius:16px;display:flex;flex-direction:column;padding:20px;min-width:0;overflow-wrap:anywhere}
+.nc .plugin.wide{grid-column:1/-1}.nc .plugin.mint{--tone:#62e4c2}.nc .plugin.blue{--tone:#79caff}.nc .plugin.amber{--tone:#ffc487}
+.nc .deck .readings{flex:1;display:grid;gap:10px;margin-bottom:20px}
+.nc .deck .reading span{margin-right:auto;text-transform:capitalize}
+.nc .deck .reading strong{color:var(--tone);font-size:17px}.nc .deck meter{width:100%;accent-color:var(--tone)}
+.nc .deck label{display:flex;align-items:center;gap:10px}.nc .deck input[type=checkbox]{accent-color:var(--tone)}
+.nc .deck .orbit{overflow:hidden;position:relative;padding:34px 20px;border-radius:11px;background:radial-gradient(circle at 84% 47%,#185361,#10162d 40%,#090f20)}
+.nc .deck .orbit div{position:absolute;width:230px;height:230px;border:1px solid #54dcc7;border-radius:50%;right:7%;top:-40px;background:repeating-radial-gradient(ellipse 45% 100%,transparent 0 14px,#6df2c951 15px,transparent 16px),repeating-linear-gradient(0deg,transparent 0 18px,#64ecd955 19px,transparent 20px);transform:rotate(-21deg);box-shadow:0 0 36px #34e5e944,inset -35px -35px 50px #060d23}
+.nc .deck .orbit p{position:relative;max-width:56%;margin:0;color:#d9e7fb}
+.nc .deck iframe{border:none;width:100%;height:68vh;min-height:360px;background:#070c18;border-radius:10px}
+.nc .deck .expanded{position:fixed;inset:0;z-index:12;border-radius:0;padding:12px}
+.nc .deck .expanded iframe{flex:1;min-height:0}
+
+.nc .deck .camera{padding:6px 0 14px;text-transform:capitalize}
+.nc .deck .camera input[type=number]{width:98px;padding:6px}
+.nc .deck .camera small{font-size:10px}
+.nc .deck input[hidden]{display:none}

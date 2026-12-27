@@ -1,0 +1,6 @@
+{
+  "type": "permission",
+  "expect": "approval",
+  "tool": "start_process",
+  "args": {"command": "rd /s /q X", "name": "example"}
+}

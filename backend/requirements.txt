@@ -1,0 +1,30 @@
+beautifulsoup4==4.15.0
+ddgs==9.16.1
+faster-whisper==1.2.1
+httpx==0.29.0
+kokoro-onnx==0.6.1
+loguru==0.8.0
+mcp==1.30.0
+numpy==2.4.6
+openai==3.68.0
+piper-tts==1.9.0
+psutil==7.2.2
+tzdata==2026.6
+PyAutoGUI==0.9.54
+uiautomation==2.0.29; sys_platform == "win32"
+pywin32==312; sys_platform == "win32"
+pydantic==2.14.4
+pydantic-settings==2.16.4
+pyperclip==1.11.0
+rich==15.0.0
+fastembed==0.10.0
+sounddevice==0.5.6
+websockets==17.4
+onnxruntime==1.32.0
+ctranslate2==4.9.2
+nvidia-cublas-cu12==12.9.2.10; sys_platform == "win32"
+nvidia-cudnn-cu12==9.29.0.40; sys_platform == "win32"
+nvidia-cuda-nvrtc-cu12==12.9.86; sys_platform == "win32"
+
+cryptography==51.0.1
+winsdk==1.0.0b10; sys_platform == "win32"

@@ -1,0 +1,6 @@
+{
+  "type": "memory_recall",
+  "expect": true,
+  "seed": "Studio color is purple",
+  "query": "purple"
+}

@@ -1,0 +1,27 @@
+.lena-dialog::backdrop{background:#050316b8;backdrop-filter:blur(5px)}
+dialog.lena-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(660px,92vw);max-height:88vh;overflow:auto;padding:22px;border:1px solid #8664b9;border-radius:18px;box-shadow:0 24px 90px #060318ad;background:linear-gradient(145deg,#201936,#0b1022 70%);color:#f4f1ff;font:14px/1.5 "Segoe UI",sans-serif;pointer-events:auto;user-select:text;overflow-wrap:anywhere;color-scheme:dark}
+dialog.approval{width:min(510px,92vw)}
+.lena-dialog .dialog-heading,.lena-dialog footer{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.lena-dialog .dialog-heading{color:#dabaff;font-variant-numeric:tabular-nums}
+.lena-dialog h2{font-size:20px;margin:12px 0;line-height:1.3}
+.lena-dialog .risk,.nc .stop-reply,.nc .interrupted{color:#ffcb83}
+.lena-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px;max-height:24vh;overflow:auto;background:#080c1e;border-radius:8px;margin:4px 0 12px;font:13px/1.5 Consolas,monospace}
+.lena-dialog small,.lena-dialog time,.lena-dialog summary{color:#c2bddc}
+.lena-dialog summary{cursor:pointer}
+.lena-dialog footer{justify-content:flex-end;margin-top:18px}
+.lena-dialog button{font:inherit;padding:8px 12px;border:1px solid #ffffff32;color:#eeeaff;background:#27223e;border-radius:9px;cursor:pointer}
+.lena-dialog button.primary{background:#6944be}
+.lena-dialog button:hover{border-color:#cba6ff}
+.lena-dialog :focus-visible{outline:2px solid #cfaffe;outline-offset:2px}
+.lena-dialog article{border-top:1px solid #ffffff20;margin:16px 0;padding-top:14px}
+.lena-dialog article p{white-space:pre-wrap;margin:6px 0}
+.lena-dialog article strong{color:#c6a3ff}
+.lena-dialog table{width:100%;font-variant-numeric:tabular-nums;text-align:right;border-collapse:collapse}
+.lena-dialog :is(td,th){padding:8px 4px;border-bottom:1px solid #ffffff17}
+.lena-dialog :is(td,th):first-child{text-align:left}
+.latency-bar{height:14px;border-radius:7px;overflow:hidden;background:#49425e;display:flex;margin:14px 0}
+.latency-key{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:9px}
+.nc .chat header{padding-right:7em;display:flex;align-items:center;gap:6px}
+.nc .chat header .inspect{font:12px "Segoe UI",sans-serif;padding:2px 7px;letter-spacing:0}
+.nc .chat header .inspect:first-of-type{margin-left:auto}
+.nc .interrupted{font-size:11px;font-style:italic}

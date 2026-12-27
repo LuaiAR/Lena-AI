@@ -1,0 +1,33 @@
+[
+ {
+  "group": "capability",
+  "ask": "Can you read note.txt and tell me what is inside?",
+  "tool": "read_file",
+  "check": "result:blue",
+  "destructive": false
+ },
+ {
+  "group": "capability",
+  "ask": "Are you able to see what files are in the work folder?",
+  "tool": "list_directory",
+  "check": "result:note.txt"
+ },
+ {
+  "group": "capability",
+  "ask": "Could you give me the file info for calc.py?",
+  "tool": "get_file_info",
+  "check": "result:calc.py"
+ },
+ {
+  "group": "capability",
+  "ask": "Can you make a task for me called Follow up on Lena?",
+  "tool": "create_task",
+  "check": "task:Follow up on Lena"
+ },
+ {
+  "group": "capability",
+  "ask": "Do you know how to write a file? Put the word amber into glow.txt.",
+  "tool": "write_file",
+  "check": "glow.txt:amber"
+ }
+]

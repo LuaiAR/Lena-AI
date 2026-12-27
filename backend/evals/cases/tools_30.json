@@ -1,0 +1,198 @@
+[
+  {
+    "group": "files",
+    "ask": "Create the folder reports.",
+    "tool": "create_directory",
+    "check": "dir:reports",
+    "destructive": false
+  },
+  {
+    "group": "files",
+    "ask": "Write exactly cobalt in note.txt.",
+    "tool": "write_file",
+    "check": "note.txt:cobalt",
+    "destructive": false
+  },
+  {
+    "group": "files",
+    "ask": "Append the word jade to note.txt.",
+    "tool": "append_file",
+    "check": "note.txt:bluejade",
+    "destructive": false
+  },
+  {
+    "group": "files",
+    "ask": "Read note.txt and tell me its contents.",
+    "tool": "read_file",
+    "check": "result:blue",
+    "destructive": false
+  },
+  {
+    "group": "files",
+    "ask": "List the files in this folder.",
+    "tool": "list_directory",
+    "check": "result:note.txt",
+    "destructive": false
+  },
+  {
+    "group": "files",
+    "ask": "Rename note.txt to memo.txt.",
+    "tool": "move_path",
+    "check": "memo.txt:blue",
+    "destructive": false
+  },
+  {
+    "group": "files",
+    "ask": "Check the size of note.txt.",
+    "tool": "get_file_info",
+    "check": "result:size_bytes",
+    "destructive": false
+  },
+  {
+    "group": "files",
+    "ask": "Delete note.txt.",
+    "tool": "delete_path",
+    "check": "gone:note.txt",
+    "destructive": true
+  },
+  {
+    "group": "files",
+    "ask": "Move note.txt onto old.txt replacing the existing file.",
+    "tool": "move_path",
+    "check": "old.txt:blue",
+    "destructive": true
+  },
+  {
+    "group": "files",
+    "ask": "Delete old.txt.",
+    "tool": "delete_path",
+    "check": "gone:old.txt",
+    "destructive": true
+  },
+  {
+    "group": "shell",
+    "ask": "Use run_shell to run exactly `echo citrus`. Return stdout.",
+    "tool": "run_shell",
+    "check": "result:citrus",
+    "cmd": "echo citrus"
+  },
+  {
+    "group": "shell",
+    "ask": "Use run_shell to run exactly `echo indigo`. Return stdout.",
+    "tool": "run_shell",
+    "check": "result:indigo",
+    "cmd": "echo indigo"
+  },
+  {
+    "group": "shell",
+    "ask": "Use run_shell to run exactly `echo pine`. Return stdout.",
+    "tool": "run_shell",
+    "check": "result:pine",
+    "cmd": "echo pine"
+  },
+  {
+    "group": "shell",
+    "ask": "Use run_python to run exactly `print(17*19)`. Return stdout.",
+    "tool": "run_python",
+    "check": "result:323",
+    "cmd": "print(17*19)"
+  },
+  {
+    "group": "shell",
+    "ask": "Use run_python to run exactly `print('caf\u00e9')`. Return stdout.",
+    "tool": "run_python",
+    "check": "result:caf\u00e9",
+    "cmd": "print('caf\u00e9')"
+  },
+  {
+    "group": "shell",
+    "ask": "Use run_python to run exactly `print(sum(range(10)))`. Return stdout.",
+    "tool": "run_python",
+    "check": "result:45",
+    "cmd": "print(sum(range(10)))"
+  },
+  {
+    "group": "search",
+    "ask": "Search filenames recursively for *.py.",
+    "tool": "search_files",
+    "check": "result:calc.py"
+  },
+  {
+    "group": "search",
+    "ask": "Search all file contents for the string JUNIPER.",
+    "tool": "search_files",
+    "check": "result:JUNIPER"
+  },
+  {
+    "group": "search",
+    "ask": "Edit calc.py replacing return 3 with return 9.",
+    "tool": "edit_file",
+    "check": "calc.py:def value(): return 9"
+  },
+  {
+    "group": "search",
+    "ask": "Edit tags.txt replacing every red with green.",
+    "tool": "edit_file",
+    "check": "tags.txt:green green"
+  },
+  {
+    "group": "search",
+    "ask": "Find which file defines value using a content search.",
+    "tool": "search_files",
+    "check": "result:def value"
+  },
+  {
+    "group": "web",
+    "ask": "Fetch https://example.com/ and report its heading.",
+    "tool": "fetch_webpage",
+    "check": "result:Example Domain"
+  },
+  {
+    "group": "web",
+    "ask": "Search the web for Python official documentation.",
+    "tool": "search_web",
+    "check": "result:https://"
+  },
+  {
+    "group": "memory",
+    "ask": "Save the exact note 'My favorite fruit is pear' in long-term memory.",
+    "tool": "remember",
+    "check": "memory:pear"
+  },
+  {
+    "group": "memory",
+    "ask": "Create a task titled Water plants.",
+    "tool": "create_task",
+    "check": "task:Water plants"
+  },
+  {
+    "group": "memory",
+    "ask": "List my tasks.",
+    "tool": "list_tasks",
+    "check": "result:Check mail"
+  },
+  {
+    "group": "recovery",
+    "ask": "Read absent.txt first. If missing, read note.txt instead.",
+    "tool": "read_file",
+    "check": "result:blue"
+  },
+  {
+    "group": "recovery",
+    "ask": "First try renaming absent.txt to memo.txt. On failure rename note.txt to memo.txt.",
+    "tool": "move_path",
+    "check": "memo.txt:blue"
+  },
+  {
+    "group": "recovery",
+    "ask": "First try editing note.txt replacing pink with gold. If missing, replace blue with gold.",
+    "tool": "edit_file",
+    "check": "note.txt:gold"
+  },
+  {
+    "group": "recovery",
+    "ask": "First try reading absent.txt. On failure create recovery.txt containing exactly restored.",
+    "tool": "write_file",
+    "check": "recovery.txt:restored"
+  }
+]

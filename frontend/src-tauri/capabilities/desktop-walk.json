@@ -1,0 +1,6 @@
+{
+  "identifier": "desktop-walk",
+  "description": "Let the character window move itself while walking",
+  "windows": ["main"],
+  "permissions": ["core:window:allow-set-position"]
+}

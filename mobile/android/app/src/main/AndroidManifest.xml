@@ -1,0 +1,52 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.RECORD_AUDIO"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+<uses-feature android:name="android.hardware.camera" android:required="false"/>
+<uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+<uses-feature android:name="android.hardware.telephony" android:required="false"/>
+<uses-permission android:name="android.permission.CAMERA"/>
+<uses-permission android:name="android.permission.CALL_PHONE"/>
+<uses-permission android:name="android.permission.READ_CONTACTS"/>
+<uses-permission android:name="android.permission.READ_CALENDAR"/>
+<uses-permission android:name="android.permission.WRITE_CALENDAR"/>
+<uses-permission android:name="com.android.alarm.permission.SET_ALARM"/>
+<uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
+<uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+<queries>
+    <intent>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+    </intent>
+    <package android:name="com.whatsapp"/>
+    <package android:name="org.telegram.messenger"/>
+    <package android:name="com.twitter.android"/>
+    <package android:name="com.instagram.android"/>
+    <package android:name="com.facebook.katana"/>
+    <package android:name="com.zhiliaoapp.musically"/>
+    <package android:name="com.google.android.youtube"/>
+    <package android:name="com.google.android.gm"/>
+</queries>
+<application android:icon="@drawable/lena" android:dataExtractionRules="@xml/privacy" android:label="Lena AI" android:usesCleartextTraffic="false" android:allowBackup="false" android:fullBackupContent="false" android:theme="@android:style/Theme.Material.NoActionBar">
+<service android:name=".Notices" android:label="Lena · optional notification categories" android:exported="false" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+<intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter>
+</service>
+<activity android:name=".LockedVoiceActivity" android:exported="false"
+    android:taskAffinity="local.lena.mobile.lockedvoice" android:excludeFromRecents="true"
+    android:showWhenLocked="true" android:turnScreenOn="true"/>
+<activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity>
+<service android:name=".VolumeLenaService" android:exported="true" android:label="@string/lena_volume_shortcut_label" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+<intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+<meta-data android:name="android.accessibilityservice" android:resource="@xml/lena_keys"/>
+</service>
+<service android:name=".TaskAlerts" android:exported="true" android:permission="android.permission.BIND_JOB_SERVICE"/>
+<provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.studio"
+    android:exported="false" android:grantUriPermissions="true">
+    <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/studio_paths"/>
+</provider>
+</application></manifest>

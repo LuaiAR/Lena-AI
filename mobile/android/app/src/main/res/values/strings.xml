@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lena_volume_shortcut_label">Lena Volume Shortcut</string>
+    <string name="lena_volume_shortcut_description">Double-press Volume Down to listen once. When locked, unlock to send the command to the paired PC. Lena only watches Volume Down and does not read screen content.</string>
+</resources>

@@ -1,0 +1,1 @@
+Use Python 3.11 from the repository root. Run python -m pytest backend/tests -m "not llama and not audio" -q. See README.md for build prerequisites and optional fixtures.

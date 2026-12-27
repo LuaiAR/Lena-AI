@@ -1,0 +1,50 @@
+.nc .ow{min-height:0;display:flex;flex-direction:column;overflow:hidden;position:relative;font-size:14px}
+.nc .ow-head{padding:14px 24px;border-bottom:1px solid var(--line);background:#0c0b1f91}
+.nc .ow-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.nc .ow-head small{color:#bda4ed;font-weight:600;letter-spacing:.14em;font-size:10px}
+.nc .ow :is(h1,h2){margin:0;font-weight:600;line-height:1.35;letter-spacing:-.02em}
+.nc .ow h1{font-size:23px}
+.nc .ow h2{font-size:17px;margin-right:auto;overflow-wrap:anywhere}
+.nc .ow-msg{flex:1;text-align:right;margin:0 10px;color:var(--mint)}
+.nc .ow [role=alert]{color:#ffb9c1}
+.nc .ow-body{margin:0;border:0;padding:22px 26px;min-width:0;min-height:0;flex:1;overflow:auto}
+.nc .ow-stack{margin:0 auto;max-width:1000px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.nc .ow-card,.nc .ow-empty,.nc .ow-confirm{border:1px solid #a690ef33;border-radius:15px;padding:20px;background:linear-gradient(115deg,#1d1837,#101327);overflow-wrap:anywhere}
+.nc .ow-empty{padding:48px 24px;text-align:center;color:var(--muted);border-style:dashed}
+.nc .ow :is(input:not([type=checkbox]),select,textarea){display:block;box-sizing:border-box;width:100%;background:#090b1d;color:var(--ink);border:1px solid #beb0ff40;border-radius:8px;padding:10px 12px;font:inherit}
+.nc .ow :is(button,input,select,textarea,summary):focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.nc .ow textarea{resize:vertical}
+.nc .ow button{padding:8px 14px;background:#282340;border-color:#b4a4ef47;border-radius:8px;font-weight:500}
+.nc .ow button.primary{background:#ccb6ff;color:#201537;font-weight:650}
+.nc .ow button.danger{color:#ffb9c1}
+.nc .ow button:hover:enabled{filter:brightness(1.16);border-color:#cbabff}
+.nc .ow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
+.nc .ow-grid .wide{grid-column:1/-1}
+.nc .ow-grid button{justify-self:start}
+.nc .ow label{display:grid;gap:6px;color:#d4cce6;font-size:13px}
+.nc .ow label.ow-check{display:flex;align-items:center;gap:9px;padding:8px 0}
+.nc .ow input[type=checkbox]{accent-color:#c5a0ff;width:16px;height:16px}
+.nc .ow :is(code,p){display:block;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin:10px 0}
+.nc .ow .ow-copy{padding:14px;border-radius:9px;background:#080b1d;color:var(--ink)}
+.nc .ow em{border-radius:20px;padding:4px 10px;background:#77fad515;color:var(--mint);font-size:12px;font-style:normal}
+.nc .ow article details{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}
+.nc .ow summary{cursor:pointer;color:#d2baff}
+.nc .ow details form{margin-top:14px}
+.nc .ow-confirm{width:min(480px,90vw);color:var(--ink);max-height:78vh;box-shadow:0 28px 90px #000a;margin:auto}
+.nc .ow-confirm p{max-height:45vh;overflow:auto}
+.nc .ow-confirm .ow-row{justify-content:flex-end}
+.nc .ow-confirm::backdrop{background:#020410b8;backdrop-filter:blur(3px)}
+.nc .ow .ow-guide{padding:11px 14px;border-left:3px solid #af93ed;background:#ab96ff10;line-height:1.5;border-radius:5px}
+.nc .ow .ow-guide[role=status]{color:var(--mint);border-color:currentColor}
+.nc .ow .ow-guide[role=alert]{border-color:currentColor}
+.nc .ow details.wide>.ow-grid{margin-top:12px}
+.nc .ow .phone-group{border-top:1px solid var(--line);margin-top:18px}
+.nc .ow .phone-group h3{font-size:14px;color:#cbb8ff;margin:15px 0 10px}
+.nc .ow .phone-group .ow-grid{align-items:stretch;gap:8px}
+.nc .ow label.phone-choice{display:flex;align-items:flex-start;gap:10px;cursor:pointer;border:1px solid var(--line);padding:12px;border-radius:10px}
+.nc .ow .phone-choice:has(:checked){background:#a98cff12;border-color:#ac91f45c}
+.nc .ow .phone-choice input{flex:none;margin:1px}
+.nc .ow .phone-choice small{font-size:12px;display:block;line-height:1.45;color:var(--muted);margin-top:4px}
+.nc .ow .phone-save{position:sticky;bottom:0;background:#15132b;border-top:1px solid var(--line);padding:12px 0;margin-top:15px}
+
+.nc .ow-confirm p{white-space:pre-wrap;overflow-wrap:anywhere}

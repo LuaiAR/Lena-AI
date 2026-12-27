@@ -1,0 +1,8 @@
+.neuralSettings{display:grid;gap:12px;min-width:0;padding-bottom:22px;border-bottom:1px solid #ffffff22}
+.neuralSettings h3{margin:12px 0 0}.neuralSettings :is(label,summary){display:flex;align-items:center;gap:8px;padding:5px 0;text-transform:capitalize}
+.neuralSettings summary{cursor:pointer;color:#c6b5ff}
+.neuralSettings :is(select,textarea,input[type=url]){background:#14162a;color:#eeeaff;border:1px solid #625784;border-radius:9px;padding:10px;min-width:0;max-width:100%}
+.neuralSettings select{margin-left:auto;max-width:70%}.neuralSettings .modes{display:flex;gap:6px;flex-wrap:wrap}
+.neuralSettings button[aria-pressed=true]{background:#ccbaff;color:#121027}
+.neuralSettings .package{border-radius:14px;border:1px solid #8273b077;padding:14px;display:grid;gap:10px;overflow-wrap:anywhere;min-width:0}
+.neuralSettings pre{white-space:pre-wrap;word-break:break-word}

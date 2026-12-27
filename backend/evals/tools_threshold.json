@@ -1,0 +1,7 @@
+{
+  "model": "Qwen3.5-9B-Q5_K_M.gguf",
+  "suite": "tools_30",
+  "non_web_cases": 28,
+  "minimum_passed": 26,
+  "source": "docs/codex/eval-report.md"
+}

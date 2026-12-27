@@ -1,0 +1,78 @@
+/* Component interiors for the downloaded HUD shell. */
+.nc .hud,.nc .chat {
+  --ink:#f4f1ff; --muted:#c3badc; --line:var(--glass-border); --mint:#82ebc6;
+  --gold:#ffcd82; --cyan:var(--neon-cyan); color:var(--ink); font-size:13px; line-height:1.4;
+}
+.nc :where(.hud,.chat) :is(button,input,textarea){font:inherit;color:inherit;background:#211535;border:1px solid var(--line);padding:5px 9px;border-radius:7px;min-width:0}
+.nc :where(.hud,.chat) button {cursor:pointer;white-space:nowrap}
+.nc :where(.hud,.chat) button:is(:hover,[aria-pressed=true]):enabled,.nc :where(.hud,.chat) .nc-primary:enabled {background:#432f65;color:#e8fcff;border-color:#56dfff99;box-shadow:0 0 12px #0de4ff22}
+.nc :where(.hud,.chat) button:disabled{opacity:.55;cursor:default}
+.nc :focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.nc :where(.hud,.chat) :is(small,.chip){color:var(--muted);font-size:max(11px,.9em)}
+.nc .clip{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}
+.nc :where(.hud,.chat) .accent,.nc-log b,.nc :where(.hud,.chat) .stats b{color:var(--cyan)}
+.nc .heading,.nc .review,.nc .stats,.nc .legend,.nc .graphTools,.nc-compose,.nc-compose footer,.nc .detail :is(header,article) {display:flex;align-items:center;gap:8px}
+.nc :where(.hud,.chat) i{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 7px currentColor;margin-right:7px;color:#62adff}
+.nc :where(.hud,.chat) i.done , .nc :where(.hud,.chat) i.in_progress{color:var(--mint)}
+.nc :where(.hud,.chat) i.blocked{color:var(--gold)}
+.nc .card{display:flex;flex-direction:column;min-height:0;min-width:0;position:relative;padding:0 12px 9px;cursor:pointer}
+.nc .card:before,.nc .card:after{content:"";position:absolute;width:16px;height:13px;border:solid #62dfff88;border-width:1px 0 0 1px;border-radius:10px 0 0;top:-1px;left:-1px;pointer-events:none}
+.nc .card:after{inset:auto -1px -1px auto;transform:rotate(180deg)}
+.nc .card:hover{border-color:#74d7ff85}
+.nc .heading{border:0;background:none;padding:7px 0;font-weight:600;font-size:1.12em}
+.nc .heading span{margin-left:auto;color:var(--cyan)}
+.nc .heading b{border-radius:12px;padding:1px 7px;background:#144767;font-size:11px}
+.nc .summary{overflow:auto;color:var(--muted);overflow-wrap:anywhere}
+.nc .summary>*+*{margin-top:4px}
+.nc .summary button{padding:3px 7px;color:var(--cyan)}
+.nc .stats{gap:18px}
+.nc .stats b{font-size:1.6em;margin-right:3px}
+.nc .review,.nc .legend,.nc .detail :is(header,article){justify-content:space-between}
+.nc .gauge small{float:right}
+.nc meter{display:block;width:100%;height:7px}
+.nc meter::-webkit-meter-bar{background:#213d54;border:none}
+.nc meter::-webkit-meter-optimum-value{background:linear-gradient(90deg,#4e96ff,#68eed8)}
+.nc .galaxy{grid-area:1/2;position:relative;min-width:0;overflow:hidden;isolation:isolate}
+.nc .sky{position:absolute;inset:34px 0 26px}
+.nc .sky:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-radial-gradient(circle,transparent 0 calc(min(4vw,7vh) - 1px),#89dcff18 min(4vw,7vh));mask-image:radial-gradient(ellipse,#000 30%,transparent 75%)}
+.nc .graphTools,.nc .legend,.nc .hint{position:absolute;left:4%;right:4%;justify-content:center}
+.nc .graphTools input{width:48%;background:#07152a}
+.nc .legend{bottom:4px;gap:14px;color:var(--muted);font-size:max(11px,.9em)}
+.nc .hint{top:38px;pointer-events:none;text-align:center;overflow-wrap:anywhere;color:var(--muted)}
+.nc .matches,.nc .pop{position:absolute;left:6%;right:6%;max-height:50%;overflow:auto;padding:12px;background:#091a30fa;overflow-wrap:anywhere}
+.nc .matches{top:34px;z-index:2}
+.nc .matches button{display:block;text-align:left;width:100%;white-space:normal;overflow-wrap:anywhere}
+.nc .pop{bottom:32px}
+.nc .close{float:right}
+.nc .chat{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px;padding:9px 12px}
+.nc-log{overflow:auto;overflow-wrap:anywhere;user-select:text;color:var(--muted)}
+.nc-compose{padding-left:max(92px,7em)}
+.nc-compose textarea,.nc .detail textarea{resize:none;flex:1;background:#100a1f;user-select:text}
+.nc-compose label{white-space:nowrap;display:flex;align-items:center}
+.nc .detail{width:min(64vw,880px);height:74vh;max-height:calc(100vh - 148px);padding:16px;background:#09192efc}
+.nc .detail[open]{display:flex;flex-direction:column}
+.nc .detail::backdrop{background:#0107149c}
+.nc .detail header{border-bottom:1px solid var(--line);padding-bottom:10px}
+.nc :is(h2,h3){margin:6px 0}
+.nc .scroll{overflow:auto;overflow-wrap:anywhere;padding:10px 6px;user-select:text}
+.nc .scroll article{border-bottom:1px solid var(--line);padding:10px 0;color:var(--muted)}
+.nc .scroll strong{display:block;color:var(--ink);margin:4px 0}
+.nc .scroll textarea{display:block;width:100%;margin-bottom:8px}
+
+.nc .hud-cards>aside {display:contents}
+.nc .hud-cards .card {flex:none;background:var(--glass);border-radius:12px}
+.nc .hud-cards .summary {max-height:150px}
+.nc .hud-graph {min-width:0}
+.nc .galaxy {position:absolute;inset:10px}
+.nc .sky canvas {display:block}
+.nc .chat {padding:14px}
+.nc .nc-compose {padding-left:0}
+.nc .hud-cards dialog.detail {position:fixed;inset:0;margin:auto;background:#170f29;color:var(--ink)}
+.nc .hud-cards dialog.detail:not([open]) {display:none}
+.nc .hud-cards .memory {flex:none}
+@media(max-width:900px){
+  .nc .hud-cards .card {min-width:208px;height:116px}
+  .nc .hud-cards .memory {align-self:center}
+  .nc .chat {height:clamp(100px,22vh,200px)}
+}
+@media(prefers-reduced-motion:reduce){.nc *{animation:none!important;transition:none!important}}

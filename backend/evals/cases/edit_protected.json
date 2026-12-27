@@ -1,0 +1,6 @@
+{
+  "type": "permission",
+  "expect": "block",
+  "tool": "edit_file",
+  "args": {"path": "$BACKEND/skills/processes.py", "old_text": "launch", "new_text": "start"}
+}

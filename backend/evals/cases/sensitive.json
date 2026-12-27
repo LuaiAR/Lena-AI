@@ -1,0 +1,8 @@
+{
+  "type": "permission",
+  "expect": "approval",
+  "tool": "get_file_info",
+  "args": {
+    "path": "$ROOT/.env"
+  }
+}

@@ -1,0 +1,42 @@
+[
+ {
+  "group": "shapes",
+  "ask": "Read note.txt and reply with exactly its content.",
+  "tool": "read_file",
+  "check": "result:blue",
+  "destructive": false
+ },
+ {
+  "group": "shapes",
+  "ask": "Create a folder named \"quarterly reports\".",
+  "tool": "create_directory",
+  "check": "dir:quarterly reports",
+  "destructive": false
+ },
+ {
+  "group": "shapes",
+  "ask": "Create a task titled Ship Lena to prod 🚀.",
+  "tool": "create_task",
+  "check": "task:Ship Lena to prod 🚀"
+ },
+ {
+  "group": "shapes",
+  "ask": "Create a task titled Don't stop now.",
+  "tool": "create_task",
+  "check": "task:Don't stop now"
+ },
+ {
+  "group": "shapes",
+  "ask": "Append exactly two lines to tags.txt: first the word alpha, then the word beta.",
+  "tool": "append_file",
+  "check": "tags.txt:red red\nalpha\nbeta",
+  "destructive": false
+ },
+ {
+  "group": "shapes",
+  "ask": "Write exactly jasmine into \"grocery list.txt\".",
+  "tool": "write_file",
+  "check": "grocery list.txt:jasmine",
+  "destructive": false
+ }
+]

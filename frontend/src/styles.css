@@ -1,0 +1,14 @@
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: transparent !important;
+  user-select: none;
+}
+
+/* Make the whole window click-through by default except the character area if needed later */
+body {
+  background: transparent;
+}

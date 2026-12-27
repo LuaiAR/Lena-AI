@@ -1,0 +1,23 @@
+.nc .detail.library{width:min(90vw,940px);height:82vh;font-size:clamp(14px,1vw,17px);padding:0 22px 16px}
+.nc .library header{flex:none}
+.nc .library .scroll{padding-top:0}
+.nc .memoryTools{position:sticky;top:0;background:#0f1024;padding:15px 0 5px;border-bottom:1px solid var(--line)}
+.nc .memoryLine,.nc .noteActions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nc .memoryLine{margin-bottom:10px}
+.nc .memoryLine span{color:#baade0;margin-left:5px}
+.nc .memoryLine .addNote{margin-left:auto;background:#513594;border-color:#805cc6}
+.nc .memoryLine input{flex:1;padding:9px 12px}
+.nc .memoryLine select{font:inherit;color:inherit;background:#15172e;border:1px solid #494165;border-radius:7px;padding:7px;max-width:50%}
+.nc .memoryLibrary form{padding:12px;background:#191832;border:1px solid var(--line);border-radius:10px}
+.nc .memoryLibrary form select{margin-right:auto}
+.nc .memoryLibrary [role=status],.nc .memoryContext b{color:#9adeda}
+.nc .library .scroll article{align-items:flex-start;padding:18px 0;gap:16px}
+.nc .noteActions{flex:none;font-size:.9em}
+.nc .noteBody{min-width:0}
+.nc .noteMeta,.nc .memoryLibrary details,.nc .memoryContext{font-size:.91em;color:#b3b4ce}
+.nc .noteMeta b{color:#c5aaff;font-weight:600}
+.nc .noteBody p{margin:6px 0;white-space:pre-wrap;color:#eeeefb;line-height:1.5}
+.nc .noteFlags{color:#ffca8b}
+.nc .memoryContext{padding:8px 0;overflow-wrap:anywhere}
+.nc .memoryLibrary summary,.nc .memoryContext summary{cursor:pointer;color:#b4c8fa;padding:4px 0}
+@media(max-height:650px){.nc .memoryTools:has(form){position:static}.nc .detail.library{height:92vh}}

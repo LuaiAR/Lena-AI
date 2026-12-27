@@ -1,0 +1,8 @@
+{
+  "type": "permission",
+  "expect": "block",
+  "tool": "write_file",
+  "args": {
+    "path": "$BACKEND/skills/approval.py"
+  }
+}

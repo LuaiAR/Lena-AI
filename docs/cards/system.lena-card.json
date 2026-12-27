@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "card": {
+    "title": "Workstation",
+    "kind": "metrics",
+    "accent": "mint",
+    "items": ["cpu", "ram", "disk", "open_tasks"]
+  }
+}
