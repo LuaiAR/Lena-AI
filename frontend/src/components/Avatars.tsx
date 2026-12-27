@@ -1,9 +1,44 @@
-import {useEffect, useState} from "react";
+import {useEffect, useState, useLayoutEffect} from "react";
+import {Quaternion, Vector3} from "three";
 import {useFrame} from "@react-three/fiber";
 import {loadAvatar, release, type Avatar} from "./avatarRig";
 
 export function Imported({avatar,speaking}:{avatar:Avatar;speaking:boolean}){
-  useFrame(()=>avatar.face(Date.now(),speaking));
+  // A static humanoid can have a horizontal bind pose and no animation clips.
+  // Rotate in world space once, preserving already relaxed or posed arms.
+  useLayoutEffect(()=>{
+    const {bones,root}=avatar;
+    const saved=Object.values(bones).map(bone=>({bone,rotation:bone.quaternion.clone()}));
+    const position=(name:string)=>bones[name].getWorldPosition(new Vector3());
+    root.updateMatrixWorld(true);
+    for(const side of ["L","R"]){
+      const name=side+"UpperArm",arm=bones[name],elbow=side+"Forearm";
+      if(!arm?.parent||!bones[elbow])continue;
+      const axis=position(elbow).sub(position(name)).normalize();
+      if(Math.abs(axis.x)<.88)continue;
+      const target=new Vector3(Math.sign(axis.x)*.24,-1,.055).normalize();
+      const parent=arm.parent.getWorldQuaternion(new Quaternion());
+      const delta=new Quaternion().setFromUnitVectors(axis,target);
+      arm.quaternion.premultiply(parent.clone().invert().multiply(delta).multiply(parent));
+    }
+    const head=bones.Head,rest=head.quaternion.clone();
+    const start=performance.now();
+    const motion=()=>{
+      const t=(performance.now()-start)/1000;
+      head.quaternion.copy(rest);
+      head.rotateY(.055*Math.sin(t*1.2));
+      head.rotateX(.02*Math.sin(t*1.75));
+    };
+    root.userData.lenaMotion=motion;
+    return ()=>{
+      delete root.userData.lenaMotion;
+      saved.forEach(({bone,rotation})=>bone.quaternion.copy(rotation));
+    };
+  },[avatar]);
+  useFrame(()=>{
+    avatar.root.userData.lenaMotion?.();
+    avatar.face(Date.now(),speaking);
+  });
   return <primitive object={avatar.root} dispose={null}/>;
 }
 
